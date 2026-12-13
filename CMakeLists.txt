@@ -28,6 +28,9 @@ add_executable(MyTinySTL main.cpp
         MyTinySTL/deque.h
         MyTinySTL/queue.h
         MyTinySTL/stack.h
+        MyTinySTL/rb_tree.h
+        MyTinySTL/algo_rb_tree.h
+        MyTinySTL/hashtable.h
 )
 
 
