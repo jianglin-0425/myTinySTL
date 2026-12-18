@@ -31,6 +31,7 @@ add_executable(MyTinySTL main.cpp
         MyTinySTL/rb_tree.h
         MyTinySTL/algo_rb_tree.h
         MyTinySTL/hashtable.h
+        MyTinySTL/map.h
 )
 
 
