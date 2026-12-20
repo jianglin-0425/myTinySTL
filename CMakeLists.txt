@@ -71,3 +71,6 @@ add_executable(STLTest_05_priority_queue test/stl_test/test_05_priority_queue.cp
         test/stl_test/test.h)
 add_executable(STLTest_06_stack test/stl_test/test_06_stack.cpp
         test/stl_test/test.h)
+
+add_executable(STLTest_07_map test/stl_test/test_07_map.cpp
+        test/stl_test/test.h)

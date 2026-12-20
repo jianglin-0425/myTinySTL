@@ -241,7 +241,7 @@ public:
 
 public:
     friend bool operator==( const map& lhs,const map& rhs) { return lhs.tree_ == rhs.tree_; }
-    friend bool operator==( const map& lhs,const map& rhs) { return lhs.tree_ == rhs.tree_; }
+    friend bool operator<( const map& lhs,const map& rhs) { return lhs.tree_ < rhs.tree_; }
 
 };
 

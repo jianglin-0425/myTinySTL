@@ -71,6 +71,14 @@ struct pair
 
     pair(const T1& a,const T2& b):first(a),second(b) {}
 
+    template <class U1, class U2>
+    pair(const pair<U1, U2>& other):first(other.first),second(other.second) {}
+
+    template <class U1, class U2>
+    pair(pair<U1, U2>&& other)
+        :first(mystl::forward<U1>(other.first)),
+         second(mystl::forward<U2>(other.second)) {}
+
     pair(const pair&) = default;
     pair(pair&&) = default;
     pair& operator=(const pair&) = default;

@@ -10,7 +10,7 @@ namespace mystl
 typedef bool rb_tree_color_type;
 
 static constexpr rb_tree_color_type rb_tree_red = false;
-static constexpr rb_tree_color_type rb_tree_black = false;
+static constexpr rb_tree_color_type rb_tree_black = true;
 
     // tree algorithm
 template <class NodePtr>

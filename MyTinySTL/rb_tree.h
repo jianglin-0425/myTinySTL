@@ -112,9 +112,10 @@ struct rb_tree_node_base
     typedef rb_tree_node_base<T>*   base_ptr;
     typedef rb_tree_node<T>*        node_ptr;
 
-    base_ptr parent;        // 父节点
-    base_ptr left;          // 左子节点
-    base_ptr right;        //
+    base_ptr   parent;  // 父节点
+    base_ptr   left;    // 左子节点
+    base_ptr   right;   // 右子节点
+    color_type color;   // 节点颜色
 
     base_ptr get_base_ptr()
     {
@@ -758,7 +759,7 @@ emplace_unique_use_hint(iterator hint, Args &&...args)
             if(!pos.second)
             {
                 destory_node(np);
-                return np.first.first;
+                return pos.first.first;
             }
             return insert_node_at(pos.first.first,np,pos.first.second);
         }
@@ -1281,7 +1282,7 @@ insert_unique_use_hint(iterator hint, key_type key, node_ptr node)
         destory_node(node);
         return pos.first.first;
     }
-    return insert_node_at(pos.first.first,pos.first.second);
+    return insert_node_at(pos.first.first,node,pos.first.second);
 }
 
 // copy from 函数
