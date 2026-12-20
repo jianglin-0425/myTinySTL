@@ -256,13 +256,15 @@ NodePtr rb_tree_erase_reblance(NodePtr z,NodePtr& root,NodePtr& leftmost,NodePtr
         }
         else
         {
-            xp =x;
+            xp = y;
         }
 
         // 连接 y 与 z 的父节点
         if(root == z)
             root = y;
         else if(rb_tree_is_lchild(z))
+            z->parent->left = y;
+        else
             z->parent->right = y;
         y->parent = z->parent;
         mystl::swap(y->color,z->color);
@@ -277,7 +279,7 @@ NodePtr rb_tree_erase_reblance(NodePtr z,NodePtr& root,NodePtr& leftmost,NodePtr
 
         // 连接 x 与 z 的父节点
         if(root == z)
-            root = z;
+            root = x;
         else if(rb_tree_is_lchild(z))
             z->parent->left = x;
         else
@@ -375,7 +377,7 @@ NodePtr rb_tree_erase_reblance(NodePtr z,NodePtr& root,NodePtr& leftmost,NodePtr
                         // case3
                         if(brother->right != nullptr)
                             rb_tree_set_black(brother->right);
-                        rb_tree_set_black(brother->right);
+                        rb_tree_set_red(brother);
                         rb_tree_rotate_left(brother,root);
                         brother = xp->left;
                     }

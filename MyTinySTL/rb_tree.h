@@ -990,20 +990,22 @@ upper_bound(const key_type &key)
     auto x = root();
     while(x!= nullptr)
     {
-        if(key_comp_(value_traits::get_key(x->get_node_ptr()->value),key))
+        if(key_comp_(key,value_traits::get_key(x->get_node_ptr()->value)))
         {
-            // key <= x
-            y = x,x = x->left;
+            // key < x，x 是候选，向左找更小的
+            y = x;
+            x = x->left;
         }
         else
         {
+            // x <= key，向右找更大的
             x = x->right;
         }
     }
     return iterator(y);
 }
 
-// 键值不小于 key 的最后一个位置
+// 键值大于 key 的第一个位置
 template <class T,class Compare>
 typename rb_tree<T,Compare>::const_iterator
 rb_tree<T,Compare>::
@@ -1012,13 +1014,15 @@ upper_bound(const key_type &key) const {
     auto x = root();
     while (x != nullptr)
     {
-        if(key_comp_(value_traits::get_key(x->get_node_ptr()->value),key))
+        if(key_comp_(key,value_traits::get_key(x->get_node_ptr()->value)))
         {
-            // key <= x
-            y = x,x=x->left;
+            // key < x，x 是候选，向左找更小的
+            y = x;
+            x = x->left;
         }
         else
         {
+            // x <= key，向右找更大的
             x = x->right;
         }
     }
