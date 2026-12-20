@@ -664,7 +664,7 @@ rb_tree<T,Compare>::emplace_multi(Args &&...args)
     THROW_LENGTH_ERROR_IF(node_count_ > max_size() - 1, "rb_tree<T, Comp>'s size too big");
     node_ptr np = create_node(mystl::forward<Args>(args)...);
     auto res = get_insert_multi_pos(value_traits::get_key(np->value));
-    return insert_node_at(res.first,res.second);
+    return insert_node_at(res.first,np,res.second);
 }
 
 // 就地插入元素，键值不允许重复

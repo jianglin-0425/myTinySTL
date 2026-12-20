@@ -74,3 +74,6 @@ add_executable(STLTest_06_stack test/stl_test/test_06_stack.cpp
 
 add_executable(STLTest_07_map test/stl_test/test_07_map.cpp
         test/stl_test/test.h)
+
+add_executable(STLTest_08_multimap test/stl_test/test_08_multimap.cpp
+        test/stl_test/test.h)
