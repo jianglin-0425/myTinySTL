@@ -680,7 +680,7 @@ rb_tree<T,Compare>::emplace_unique(Args &&...args)
     if(res.second)
     {
         // 插入成功
-        return mystl::make_pair(insert_node_at(res.first,np,res.first.second), true);
+        return mystl::make_pair(insert_node_at(res.first.first,np,res.first.second), true);
     }
 
     destory_node(np);
@@ -920,7 +920,7 @@ find(const key_type &key) const
     auto x = root();
     while(x!= nullptr)
     {
-        if(!key_comp_(value_traits::get_key(x->get_node_ptr()->value)))
+        if(!key_comp_(value_traits::get_key(x->get_node_ptr()->value),key))
         {
             // key 小于等于 x 键值，向左走
             y =x,x= x->left;
