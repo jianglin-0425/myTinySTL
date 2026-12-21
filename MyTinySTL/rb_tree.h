@@ -793,7 +793,7 @@ insert_multi(const value_type& value)
 {
     THROW_LENGTH_ERROR_IF(node_count_ > max_size() - 1, "rb_tree<T, Comp>'s size too big");
     auto res = get_insert_multi_pos(value_traits::get_key(value));
-    return insert_node_at(res.first,value,res.second);
+    return insert_value_at(res.first,value,res.second);
 }
 
 // 插入新值，节点键值不允许重复,返回一个Pair,若插入成功，pair 的第二个参数为true 否则为false
