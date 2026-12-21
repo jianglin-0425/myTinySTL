@@ -34,6 +34,7 @@ add_executable(MyTinySTL main.cpp
         MyTinySTL/map.h
         MyTinySTL/unordered_map.h
         MyTinySTL/set.h
+        MyTinySTL/unordered_set.h
 )
 
 
@@ -91,4 +92,11 @@ add_executable(STLTest_11_set test/stl_test/test_11_set.cpp
         test/stl_test/test.h)
 
 add_executable(STLTest_12_multiset test/stl_test/test_12_multiset.cpp
+        test/stl_test/test.h)
+
+
+add_executable(STLTest_13_unordered_set test/stl_test/test_13_unordered_set.cpp
+        test/stl_test/test.h)
+
+add_executable(STLTest_14_unordered_multiset test/stl_test/test_14_unordered_multiset.cpp
         test/stl_test/test.h)
