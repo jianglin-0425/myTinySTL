@@ -85,7 +85,7 @@ struct ht_value_traits
     typedef typename value_traits_type::value_type value_type;
 
     template<class Ty>
-    static const key_type& get_key(const Ty* value)
+    static const key_type& get_key(const Ty& value)
     {
         return value_traits_type::get_key(value);
     }
@@ -147,7 +147,7 @@ struct ht_iterator:public ht_iterator_base<T,Hash,KeyEqual>
     typedef typename base::iterator             iterator;
     typedef typename base::const_iterator       const_iterator;
     typedef typename base::node_ptr             node_ptr;
-    typedef typename base::constain_ptr         contain_ptr;
+    typedef typename base::const_contain_ptr    contain_ptr;
 
     typedef ht_value_traits<T>                  value_traits;
     typedef T                                   value_type;
@@ -1293,7 +1293,7 @@ init(size_type n)
 {
     const auto bucket_nums = next_size(n);
     try {
-        buckets_.reserve(bucket_nums, nullptr);
+        buckets_.reserve(bucket_nums);
     }
     catch (...)
     {
@@ -1519,7 +1519,7 @@ replace_bucket(size_type bucket_count)
     {
         for (size_type i = 0;i<bucket_size_; ++i)
         {
-            for (auto first=buckets_[i].first;first;first = first->next)
+            for (auto first=buckets_[i];first;first = first->next)
             {
                 auto tmp = creat_node(first->value);
                 const auto n = hash(value_traits::get_key(first->value),bucket_count);

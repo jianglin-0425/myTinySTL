@@ -32,6 +32,7 @@ add_executable(MyTinySTL main.cpp
         MyTinySTL/algo_rb_tree.h
         MyTinySTL/hashtable.h
         MyTinySTL/map.h
+        MyTinySTL/unordered_map.h
 )
 
 
@@ -76,4 +77,10 @@ add_executable(STLTest_07_map test/stl_test/test_07_map.cpp
         test/stl_test/test.h)
 
 add_executable(STLTest_08_multimap test/stl_test/test_08_multimap.cpp
+        test/stl_test/test.h)
+
+add_executable(STLTest_09_unordered_map test/stl_test/test_09_unordered_map.cpp
+        test/stl_test/test.h)
+
+add_executable(STLTest_10_unordered_multimap test/stl_test/test_10_unordered_multimap.cpp
         test/stl_test/test.h)
