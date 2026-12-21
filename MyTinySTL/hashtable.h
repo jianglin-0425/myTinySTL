@@ -757,7 +757,7 @@ public:
     { return mlf_; }
     void max_load_factor(float ml)
     {
-        THROW_OUT_OF_RANGE_IF(mlf_!=ml || ml<0,"invalid hash load factor");
+        THROW_OUT_OF_RANGE_IF(ml != ml || ml < 0, "invalid hash load factor");
         mlf_ = ml;
     }
 
@@ -1230,9 +1230,9 @@ equal_range_unique(const key_type &key)
                 return mystl::make_pair(iterator(first,this),iterator(first->next,this));
             for (auto m = n+1; m < bucket_size_; ++m)
             {
-                // 整个链表都相等，查找下一个链表出现的位置
-                if (first->next)
-                    return mystl::make_pair(iterator(first,this),iterator(first->next,this));
+                // 整个链表都相等，查找下一链表出现的位置
+                if (buckets_[m])
+                    return mystl::make_pair(iterator(first,this),iterator(buckets_[m],this));
             }
             return mystl::make_pair(iterator(first,this),end());
         }
@@ -1253,7 +1253,7 @@ equal_range_unique(const key_type &key) const
         if(is_equal(value_traits::get_key(first->value),key))
         {
             if(first->next)
-                return mystl::make_pair(M_cit(first), M_cit(first->next()));
+                return mystl::make_pair(M_cit(first), M_cit(first->next));
             for (auto m = n + 1; m < bucket_size_; ++m)
             {
                 // 整个链表都相等，查找下一个链表出现的位置
@@ -1301,6 +1301,7 @@ init(size_type n)
         size_ = 0;
         throw ;
     }
+    buckets_.insert(buckets_.end(), bucket_nums, nullptr);
     bucket_size_ = buckets_.size();
 }
 
