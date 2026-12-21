@@ -448,7 +448,7 @@ public:
     // erase / clear
     void erase(iterator it)
     { ht_.erase(it); }
-    void erae(iterator first,iterator last)
+    void erase(iterator first,iterator last)
     { ht_.erase(first,last); }
 
     size_type erase(const key_type& key)
